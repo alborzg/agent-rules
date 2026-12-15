@@ -21,6 +21,7 @@ link() {
 
 link "$HOME/.claude/CLAUDE.md"
 link "$HOME/.codex/AGENTS.md"
+link "$HOME/.config/zed/AGENTS.md"   # Zed Agent personal instructions
 # link "$HOME/.gemini/GEMINI.md"   # uncomment if you use Gemini CLI
 
 # Claude Code agent definitions: whole-dir symlink, same treatment the

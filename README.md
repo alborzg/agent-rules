@@ -39,6 +39,7 @@ no per-machine edits needed.
 
 - `~/.claude/CLAUDE.md` -> `RULES.md` (Claude Code, user-global)
 - `~/.codex/AGENTS.md` -> `RULES.md` (Codex)
+- `~/.config/zed/AGENTS.md` -> `RULES.md` (Zed Agent personal instructions)
 - `~/.gemini/GEMINI.md` -> `RULES.md` (Gemini CLI, commented out by default)
 
 ### Claude alternative: import instead of symlink
