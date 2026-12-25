@@ -34,6 +34,13 @@ machine-specific paths, or client names. Those belong in per-project memory.
 - Prefer the simplest solution that is actually correct. Do not add speculative
   abstractions, but never trade away correctness, security, or quality just to
   write less code.
+- For anything that can be retried or interrupted (jobs, webhooks, migrations,
+  install scripts), ask what happens if it runs twice or dies halfway. Design it
+  so a rerun ends in the same correct state.
+- When replacing an internal API, move every caller and delete the old path in the
+  same change. Keep a compatibility layer only for callers you do not control.
+- When the same correction comes up a second time, turn it into a hook, lint rule,
+  type, or test instead of another written reminder.
 
 ## Shared checkouts and parallel work
 
@@ -54,6 +61,11 @@ machine-specific paths, or client names. Those belong in per-project memory.
   assignee, a claim comment, an open PR, or the issue's designated branch
   already existing. Any of these means someone may be mid-flight; coordinate
   or monitor instead of duplicating the work.
+- Before coordinating concurrent writers, try to remove the shared write target:
+  give each actor its own file, key, or branch, and merge where results are read.
+  Where one shared object has to exist, enforce the order in the structure (a
+  lock, a single writer, sequential phases). Telling actors to take turns is not
+  concurrency control.
 
 ## Session cleanup
 
@@ -86,11 +98,16 @@ machine-specific paths, or client names. Those belong in per-project memory.
 - Start by reproducing the bug end-to-end, as close as possible to how an end
   user hits it. Do not rely on unit tests alone to confirm a fix, verify the real
   product behavior.
+- Fix the cause, not the symptom, then search for the same pattern elsewhere and
+  fix those too. If a bug shows up or disappears after a restart, suspect stale
+  persisted state before the code.
 
 ## Verification
 
 - Before committing, make it compile cleanly, format it, and pass the tests.
 - Leave at least one runnable check behind for non-trivial logic.
+- Judge delegated work by its diff and its output, never by the agent's summary of
+  what it did.
 
 ## Repository hygiene
 
@@ -105,6 +122,9 @@ machine-specific paths, or client names. Those belong in per-project memory.
   sanitization.
 - Verify webhook signatures on every inbound provider callback. Keep secrets
   server-side, never ship them to the client.
+- Validate external data once, where it enters the system, and turn it into a
+  trusted internal type. Do not scatter repeat checks through the code behind that
+  boundary. Authorization checks still belong at every point of access.
 
 ## Accessibility
 
